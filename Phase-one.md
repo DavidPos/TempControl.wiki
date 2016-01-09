@@ -6,4 +6,4 @@ First Phase is to connect a temperature sensor to the Particle Photon and have i
 
 Using a TMP36 IC to get the temperature, on the circuity layout there is a capacitor to help with reducing noise and increase the accuracy of the sensor. It is optional. 
 
-[Datasheet for temperature sensor](http://www.analog.com/static/imported-files/data_sheets/TMP35_36_37.pdf)
+[Data sheet for temperature sensor](http://www.analog.com/static/imported-files/data_sheets/TMP35_36_37.pdf)
