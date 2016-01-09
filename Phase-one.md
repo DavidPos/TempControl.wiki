@@ -7,3 +7,24 @@ First Phase is to connect a temperature sensor to the Particle Photon and have i
 Using a TMP36 IC to get the temperature, on the circuity layout there is a capacitor to help with reducing noise and increase the accuracy of the sensor. It is optional. 
 
 [Data sheet for temperature sensor](http://www.analog.com/static/imported-files/data_sheets/TMP35_36_37.pdf)
+
+## Code for Photon
+
+double temperature = 0.0;
+void setup()
+{
+ // Use serial port for debug print
+ Serial.begin(9600);
+ // register API variable
+ Particle.variable("temperature", &temperature, DOUBLE);
+ pinMode(A7, INPUT);
+}
+void loop()
+{
+ int analogValue = analogRead(A7);
+ double voltage = 3.3 * ((double)analogValue / 4095.0);
+ // http://www.analog.com/static/imported-files/data_sheets/TMP35_36_37.pdf
+ temperature = (voltage - 0.5) * 100;
+ Serial_printf("voltage=%g temperature=%g", voltage, temperature);
+ delay(500);
+}
