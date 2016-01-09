@@ -10,7 +10,8 @@ Using a TMP36 IC to get the temperature, on the circuity layout there is a capac
 
 ## Code for Photon
 
-`double temperature = 0.0;
+```
+double temperature = 0.0;
 void setup()
 {
  // Use serial port for debug print
@@ -27,4 +28,5 @@ void loop()
  temperature = (voltage - 0.5) * 100;
  Serial_printf("voltage=%g temperature=%g", voltage, temperature);
  delay(500);
-}`
+}
+```
