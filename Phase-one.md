@@ -1,6 +1,6 @@
 # First Phase
 
-![Circuit Layout](https://github.com/DavidPos/TempControl/blob/master/Photos/temp%20sensor%20layout.jpg)
+![Circuit Layout](https://github.com/DavidPos/TempControl/blob/master/Photos/Photon%20temp%20sensor%20layout.jpg)
 
 First Phase is to connect a temperature sensor to the Particle Photon and have it send that data to an android device.
 
