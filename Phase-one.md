@@ -12,21 +12,29 @@ Using a TMP36 IC to get the temperature, on the circuity layout there is a capac
 
 ```
 double temperature = 0.0;
+
 void setup()
 {
- // Use serial port for debug print
- Serial.begin(9600);
- // register API variable
- Particle.variable("temperature", &temperature, DOUBLE);
- pinMode(A5, INPUT);
+
+
+
+    // register API variable
+    //Particle.variable("temperature", &temperature, DOUBLE);
+
+    pinMode(A5, INPUT);
 }
+
 void loop()
 {
- int analogValue = analogRead(A5);
- double voltage = 3.3 * ((double)analogValue / 4095.0);
- // http://www.analog.com/static/imported-files/data_sheets/TMP35_36_37.pdf
- temperature = (voltage - 0.5) * 100;
- Serial_printf("voltage=%g temperature=%g", voltage, temperature);
- delay(500);
+    delay(1000);
+    int analogValue = analogRead(A5);
+    double voltage = 3.3 * ((double)analogValue / 4095.0);
+
+
+    temperature = (voltage - 0.5) * 100;
+    String conTemp = String(temperature, 2);
+    Spark.publish("temperature",conTemp);
+
+
 }
 ```
